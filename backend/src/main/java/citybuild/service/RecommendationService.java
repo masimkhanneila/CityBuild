@@ -20,7 +20,7 @@ public class RecommendationService {
             boolean served =  false;
             for(Facility f : facilities){
                 double distance = DistanceUtils.haversine(f.getLocation(), b.getLocation());
-                if(distance<maxDistance){
+                if(distance<=maxDistance){
                     served = true;
                     break;
                 }
@@ -58,13 +58,13 @@ public class RecommendationService {
         if(lF.isEmpty()){
             return null;
         }
-        Map<Integer, List<Facility>> map = clusterBuildings(lF,maxDistance);
+        Map<Integer, List<Facility>> map = clusterBuildings(lF,clusterDistance);
         List<Location> candidates =  new ArrayList<>();
         for(List<Facility> l : map.values()){
             Location center = Greedy.findCenter(l);
             candidates.add(center);
         }
-        return Greedy.findBestLocation(candidates,lF,clusterDistance);
+        return Greedy.findBestLocation(candidates,lF,maxDistance);
     }
     public double calculateDemand(List<Facility> buildings, List<Facility> facilities, double maxDistance){
         if(buildings.isEmpty()){

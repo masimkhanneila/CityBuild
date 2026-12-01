@@ -2,10 +2,13 @@ package citybuild.service;
 
 import citybuild.models.Facility;
 import citybuild.models.Location;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.web.server.ResponseStatusException;
+
 import java.util.*;
 
 @Service
@@ -68,9 +71,8 @@ public class OverpassService {
                 Facility facilityToAdd = new Facility(idFac,name,type,addrHousenumber,addrStreet,category,locationFac);
                 facilities.add(facilityToAdd);
             }
-        }
-        catch(Exception e){
-            e.printStackTrace();
+        } catch (Exception e){
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Failed to parse Overpass data");
         }
         return facilities;
     }
